@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated To-Do List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0c0a09;
+      color: #e5e5e5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background-color: #1c1917;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .logo-container {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #292524;
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+      animation: rotateLogo 20s infinite linear;
+    }
+
+    .logo {
+      width: 80%;
+      height: 80%;
+      border-radius: 50%;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .logo:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes rotateLogo {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .input-group {
+      display: flex;
+      width: 100%;
+      gap: 0.75rem;
+    }
+
+    #taskInput {
+      flex-grow: 1;
+      background-color: #292524;
+      border: 2px solid #57534e;
+      color: #e5e5e5;
+      padding: 0.75rem 1.25rem;
+      border-radius: 9999px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    #taskInput:focus {
+      outline: none;
+      border-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3);
+    }
+
+    #taskInput::placeholder {
+      color: #78716c;
+    }
+
+    #addTaskBtn {
+      background-color: #a855f7;
+      color: white;
+      padding: 0.75rem 2rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: all 0.3s ease-in-out;
+    }
+
+    #addTaskBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4);
+    }
+
+    #taskList {
+      width: 100%;
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .task-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #292524;
+      padding: 1rem 1.25rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: all 0.4s ease-in-out;
+      transform-origin: center;
+    }
+
+    .task-item.added {
+      animation: slideIn 0.5s ease-in-out;
+    }
+
+    .task-item.completed {
+      background-color: #14532d;
+      border-left: 5px solid #4ade80;
+      transform: scale(1.02);
+    }
+
+    .task-content {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    input[type="checkbox"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 0.375rem;
+      border: 2px solid #78716c;
+      background-color: #292524;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease-in-out;
+    }
+
+    input[type="checkbox"]:checked {
+      background-color: #4ade80;
+      border-color: #4ade80;
+    }
+
+    input[type="checkbox"]:checked::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 5 Free';
+      font-weight: 900;
+      color: #1c1917;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1rem;
+    }
+
+    .task-text {
+      flex-grow: 1;
+      text-align: left;
+      transition: text-decoration 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    }
+
+    .completed .task-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      transition: color 0.3s ease-in-out, transform 0.2s ease-in-out;
+    }
+
+    .action-btn:hover {
+      color: #f87171;
+      transform: scale(1.1);
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Logo and Heading -->
+    <div class="logo-container">
+      <img src="logo.jpg" alt="Logo" class="logo">
+    </div>
+    <h1 class="text-3xl font-bold tracking-wide">My To-Do List</h1>
+
+    <!-- Input Section -->
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="Add a new task..." class="focus:ring-purple-500">
+      <button id="addTaskBtn" class="flex items-center">
+        <i class="fas fa-plus mr-2"></i>
+        Add
+      </button>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList"></ul>
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- Footer -->
+  <footer class="mt-8 text-center text-sm text-gray-400">
+    <p>© 2025 All rights reserved by <span class="font-semibold text-purple-400">Piyush</span></p>
+    <p>
+      <a href="https://github.com/Piyush-211" target="_blank" class="hover:text-purple-400 underline">GitHub</a> |
+      <a href="https://pyush.netlify.app/" target="_blank" class="hover:text-purple-400 underline">Portfolio</a>
+    </p>
+    <p class="mt-1">Created with ❤️</p>
+  </footer>
+
+</body>
+</html>
